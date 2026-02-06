@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Assistant</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8f5f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            resize: none;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 20px;
+            background: #4aa3c0;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #3a8aa3;
+        }
+
+        .response-box {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f0fbff;
+            border-left: 4px solid #4aa3c0;
+            border-radius: 8px;
+            font-size: 17px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Calm Support Assistant 🌱</h2>
+        <p>Write what’s on your mind. This assistant offers gentle, general calming guidance.</p>
+
+        <textarea id="userInput" placeholder="Write your thoughts here..."></textarea>
+        <button onclick="generateResponse()">Send</button>
+
+        <div id="response" class="response-box" style="display:none;"></div>
+    </div>
+
+    <script>
+        function generateResponse() {
+            const text = document.getElementById("userInput").value.trim();
+            const responseBox = document.getElementById("response");
+
+            if (text.length === 0) {
+                responseBox.style.display = "block";
+                responseBox.innerHTML = "Please write something so I can respond.";
+                return;
+            }
+
+            let reply = "";
+
+            // Very simple keyword-based emotional detection
+            const lower = text.toLowerCase();
+
+            if (lower.includes("anxious") || lower.includes("anxiety") || lower.includes("scared")) {
+                reply = "It sounds like you're feeling anxious. Try taking a slow breath in and out. You're safe right now, and it's okay to pause for a moment. Talking to someone you trust can also help you feel grounded.";
+            }
+            else if (lower.includes("sad") || lower.includes("depressed") || lower.includes("down")) {
+                reply = "I'm really sorry you're feeling this way. Your feelings matter. Sometimes acknowledging them is already a strong step. Try to be gentle with yourself and consider reaching out to someone who cares about you.";
+            }
+            else if (lower.includes("angry") || lower.includes("frustrated")) {
+                reply = "It sounds like something has really upset you. Taking a moment to breathe or step away can help calm your mind. You deserve space to process what you're feeling.";
+            }
+            else if (lower.includes("stress") || lower.includes("overwhelmed")) {
+                reply = "Feeling overwhelmed can be really tough. Try breaking things into smaller steps and giving yourself permission to rest. You don’t have to handle everything at once.";
+            }
+            else if (lower.includes("alone") || lower.includes("lonely")) {
+                reply = "Feeling alone can be painful. Even if it doesn’t feel like it right now, there are people who would want to support you. Reaching out to someone you trust can make a big difference.";
+            }
+            else {
+                // Default supportive reply
+                reply = "Thank you for sharing that with me. Whatever you're going through, take a moment to breathe and be kind to yourself. If things feel heavy, talking to someone you trust can really help.";
+            }
+
+            responseBox.style.display = "block";
+            responseBox.innerHTML = reply;
+        }
+    </script>
+</body>
+</html>
